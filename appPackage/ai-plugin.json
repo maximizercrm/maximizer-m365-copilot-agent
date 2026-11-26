@@ -1,0 +1,26 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.4/schema.json",
+    "schema_version": "v2.4",
+    "name_for_human": "Maximizer${{APP_NAME_SUFFIX}}",
+    "description_for_human": "Read and update your Maximizer CRM data through the Maximizer MCP Server.",
+    "contact_email": "support@maximizer.com",
+    "namespace": "maximizer",
+    "legal_info_url": "https://www.maximizer.com/terms-of-use/",
+    "privacy_policy_url": "https://www.maximizer.com/privacy-policy/",
+    "functions": [],
+    "runtimes": [
+        {
+            "type": "RemoteMCPServer",
+            "spec": {
+                "url": "${{MCP_SERVER_URL}}"
+            },
+            "run_for_functions": [
+                "*"
+            ],
+            "auth": {
+                "type": "OAuthPluginVault",
+                "reference_id": "${{OAUTH_REGISTRATION_ID}}"
+            }
+        }
+    ]
+}

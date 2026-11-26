@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://aka.ms/m365-agents-toolkits/v1.13/yaml.schema.json
+# Packaging only. The app and its OAuth registration are created by hand, so there is no provision step.
+version: v1.13
+
+environmentFolderPath: ./env
+
+publish:
+  - uses: teamsApp/zipAppPackage
+    with:
+      manifestPath: ./appPackage/manifest.json
+      outputZipPath: ./build/maximizer-copilot-agent-${{TEAMSFX_ENV}}.zip
+      outputFolder: ./build
+  - uses: teamsApp/validateAppPackage
+    with:
+      appPackagePath: ./build/maximizer-copilot-agent-${{TEAMSFX_ENV}}.zip

@@ -1,0 +1,39 @@
+{
+    "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.30/MicrosoftTeams.schema.json",
+    "manifestVersion": "1.30",
+    "version": "${{APP_VERSION}}",
+    "id": "${{TEAMS_APP_ID}}",
+    "developer": {
+        "name": "Maximizer",
+        "websiteUrl": "https://www.maximizer.com",
+        "privacyUrl": "https://www.maximizer.com/privacy-policy/",
+        "termsOfUseUrl": "https://www.maximizer.com/terms-of-use/"
+    },
+    "icons": {
+        "color": "color.png",
+        "outline": "outline.png"
+    },
+    "name": {
+        "short": "Maximizer${{APP_NAME_SUFFIX}}",
+        "full": "Maximizer CRM for Microsoft 365 Copilot${{APP_NAME_SUFFIX}}"
+    },
+    "description": {
+        "short": "Ask about your Maximizer CRM data and update it from Copilot.",
+        "full": "Bring your Maximizer CRM into Microsoft 365 Copilot. Ask in plain language about your contacts, companies, opportunities, leads, tasks, appointments, notes and activity history, and have Copilot create tasks, notes and appointments, send email or update records for you. Copilot works with live Maximizer data through the Maximizer MCP Server and sees exactly what your Maximizer user can see. Requires a Maximizer CRM Live account with MCP enabled for your tenant; sign in with your Maximizer account the first time you use it."
+    },
+    "accentColor": "#00312D",
+    "supportsChannelFeatures": "tier1",
+    "composeExtensions": [],
+    "copilotAgents": {
+        "declarativeAgents": [
+            {
+                "id": "declarativeAgent",
+                "file": "declarativeAgent.json"
+            }
+        ]
+    },
+    "permissions": [
+        "identity"
+    ],
+    "validDomains": []
+}

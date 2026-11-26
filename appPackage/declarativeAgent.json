@@ -1,0 +1,35 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.9/schema.json",
+    "version": "v1.9",
+    "name": "Maximizer${{APP_NAME_SUFFIX}}",
+    "description": "Works with your Maximizer CRM data: answers questions about contacts, companies, opportunities, leads, tasks, appointments, notes and activity, and creates or updates records when you ask.",
+    "instructions": "$[file('instruction.txt')]",
+    "conversation_starters": [
+        {
+            "title": "My pipeline",
+            "text": "Which of my opportunities are closing this month, and what stage is each one in?"
+        },
+        {
+            "title": "Overdue tasks",
+            "text": "What tasks do I have overdue?"
+        },
+        {
+            "title": "Account activity",
+            "text": "Show me the latest notes and activity for one of my accounts."
+        },
+        {
+            "title": "Create a follow-up",
+            "text": "Create a task for next Tuesday to follow up on a renewal."
+        },
+        {
+            "title": "New leads",
+            "text": "Which leads came in this week and have not been contacted yet?"
+        }
+    ],
+    "actions": [
+        {
+            "id": "maximizer",
+            "file": "ai-plugin.json"
+        }
+    ]
+}
