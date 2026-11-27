@@ -21,35 +21,6 @@ Copilot**.
 | `appPackage/color.png`, `outline.png` | Icons, 192x192 colour and 32x32 white outline |
 | `env/.env.prod` | Values filled into the files above when the package is built |
 
-Sign-in goes through the Maximizer auth gateway as the pre-registered public client
-`maximizer-m365-copilot` (authorization code with PKCE, scope `data`). Copilot does not store
-those settings in the package: `ai-plugin.json` only names an OAuth client registration by
-`OAUTH_REGISTRATION_ID`, and Microsoft keeps the registration itself in the Teams Developer Portal
-of the tenant that created it.
-
-## The OAuth client registration
-
-Created once in the Teams Developer Portal of the Maximizer tenant (**Tools**, **OAuth client
-registration**). Every installed copy of the agent depends on it, so it must stay in place for as
-long as customers use the agent.
-
-| Setting | Production value |
-| --- | --- |
-| Base URL | `https://mcp.maximizer.com/mcp` |
-| Restrict usage by org | Any Microsoft 365 organization |
-| Restrict usage by app | Any Teams app |
-| Client ID | `maximizer-m365-copilot` |
-| Client secret | any value of at least 10 characters (the gateway ignores it, but the field is required) |
-| Client password authentication method | Request body parameters |
-| Authorization endpoint | `https://auth.maximizer.com/v1/authorize` |
-| Token endpoint | `https://auth.maximizer.com/v1/token` |
-| Refresh endpoint | `https://auth.maximizer.com/v1/token` |
-| Scope | `data` |
-| PKCE | Enabled |
-
-Without the refresh endpoint Copilot never refreshes and asks people to sign in again every ten
-minutes. After creating it, put its registration id in `env/.env.prod` as `OAUTH_REGISTRATION_ID`.
-
 ## Building a package
 
 With the [Microsoft 365 Agents Toolkit CLI](https://www.npmjs.com/package/@microsoft/m365agentstoolkit-cli):
