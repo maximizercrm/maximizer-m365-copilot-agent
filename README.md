@@ -39,7 +39,8 @@ long as customers use the agent.
 | Restrict usage by org | Any Microsoft 365 organization |
 | Restrict usage by app | Any Teams app |
 | Client ID | `maximizer-m365-copilot` |
-| Client secret | any placeholder (the gateway ignores it, but the field is required) |
+| Client secret | any value of at least 10 characters (the gateway ignores it, but the field is required) |
+| Client password authentication method | Request body parameters |
 | Authorization endpoint | `https://auth.maximizer.com/v1/authorize` |
 | Token endpoint | `https://auth.maximizer.com/v1/token` |
 | Refresh endpoint | `https://auth.maximizer.com/v1/token` |
